@@ -31,6 +31,7 @@ set(SOURCES
     src/resource/ResourceManager.cpp
     src/resource/SynchronizationManager.cpp
     src/resource/DeadlockDetector.cpp
+    src/transaction/ResourceSimulation.cpp
 )
 
 if(MYSQL_C_API_AVAILABLE)
@@ -71,6 +72,12 @@ add_executable(test_scheduler
     src/transaction/PCB.cpp
 )
 
+add_executable(test_action_trace_scheduler
+    tests/test_action_trace_scheduler.cpp
+    src/scheduler/Scheduler.cpp
+    src/transaction/PCB.cpp
+)
+
 add_executable(test_resource_manager
     tests/test_resource_manager.cpp
     src/resource/ResourceManager.cpp
@@ -85,6 +92,15 @@ add_executable(test_synchronization
 
 add_executable(test_deadlock_detector
     tests/test_deadlock_detector.cpp
+    src/resource/DeadlockDetector.cpp
+    src/transaction/PCB.cpp
+)
+
+add_executable(test_resource_simulation
+    tests/test_resource_simulation.cpp
+    src/transaction/ResourceSimulation.cpp
+    src/resource/ResourceManager.cpp
+    src/resource/SynchronizationManager.cpp
     src/resource/DeadlockDetector.cpp
     src/transaction/PCB.cpp
 )
@@ -127,9 +143,11 @@ enable_testing()
 add_test(NAME pcb_tests COMMAND test_pcb)
 add_test(NAME transaction_simulator_tests COMMAND test_transaction_simulator)
 add_test(NAME scheduler_tests COMMAND test_scheduler)
+add_test(NAME action_trace_scheduler_tests COMMAND test_action_trace_scheduler)
 add_test(NAME resource_manager_tests COMMAND test_resource_manager)
 add_test(NAME synchronization_tests COMMAND test_synchronization)
 add_test(NAME deadlock_detector_tests COMMAND test_deadlock_detector)
+add_test(NAME resource_simulation_tests COMMAND test_resource_simulation)
 if(MYSQL_C_API_AVAILABLE)
     add_test(NAME database_tests COMMAND test_database)
     add_test(NAME transaction_pipeline_tests COMMAND test_transaction_pipeline)
